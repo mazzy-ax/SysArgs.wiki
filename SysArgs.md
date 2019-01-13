@@ -39,33 +39,35 @@
 | assertRecord | Переданная запись должна существовать в базе данных `recId != 0`. Иначе бросает исключение | 
 | assertTable | Переданная запись должна быть из указанной таблицы. Иначе бросает исключение | 
 
-## Пример использования
+## Пример 1
 
 ### Стало
 ```java
-if( SysArgs::chechRecords(args, tablenum(ReqTrans)) )
-{
-    reqCalcExplode = ReqCalcExplode::newReqTransPrompt(args.record());
-}
-else
-{
-    SysArgs::assertCallerType(args, classnum(FormRun)); // добавлена проверка, что вызвали из формы
-    callerForm = args.caller();
-    if( SysArgs::checkRecord(callerForm.args(), tablenum(ProdTable) )
-    {
-...
+reqTrans = SysArgs::chechRecords(args, reqTrans.TableId);
 ```
 
 ### Вместо
 ```java
 if (args.dataset() == tablenum(ReqTrans) && args.record().RecId)
-{
-    reqCalcExplode = ReqCalcExplode::newReqTransPrompt(args.record());
-}
+    reqTrans = args.record();
 else
+    throw error(Error::missingFormActiveBuffer(element.name()));
+```
+
+## Пример 2
+
+### Стало
+```java
+SysArgs::assertCallerType(args, classnum(FormRun)); // добавлена проверка, что вызвали из формы
+if( SysArgs::checkRecord(args.caller().args(), tablenum(ProdTable)) )
 {
-    callerForm = args.caller();
-    if (callerForm && callerForm.args() && callerForm.args().dataset() == tablenum(ProdTable) && callerForm.args().record().RecId)
-    {
-...
+    ...
+```
+
+### Вместо
+```java
+callerForm = args.caller(); // нет проверки, что вызвали из формы
+if (callerForm && callerForm.args() && callerForm.args().dataset() == tablenum(ProdTable) && callerForm.args().record().RecId)
+{
+    ...
 ```
