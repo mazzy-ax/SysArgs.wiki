@@ -46,7 +46,7 @@ else
 
 ### Стало
 ```java
-SysArgs::assertCallerType(args, classnum(FormRun)); // добавлена проверка, что вызвали из формы
+SysArgs::assertCallerType(args, classnum(FormRun)); // пропустит дальше, если вызвали из формы. Иначе бросит исключение.
 if( SysArgs::checkRecord(args.caller().args(), tablenum(ProdTable)) )
 {
     ...
