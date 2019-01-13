@@ -43,7 +43,7 @@
 
 ### Стало
 ```java
-reqTrans = SysArgs::checkRecord(args, reqTrans.TableId);
+reqTrans = SysArgs::getRecord(args, reqTrans.TableId);
 ```
 
 ### Вместо
