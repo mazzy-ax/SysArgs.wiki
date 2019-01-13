@@ -1,5 +1,3 @@
-# SysArgs
-
 [project]:https://github.com/mazzy-ax/SysArgs
 [license]:https://github.com/mazzy-ax/SysArgs/blob/master/LICENSE
 
