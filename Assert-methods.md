@@ -19,6 +19,6 @@ public static void main(Args args)
     ProdTable prod;
 ;
     SysArgs::assertCallerType(args, classnum(FormRun));
-    prod = SysArgs::getRecord(args, tablenum(ProdTable));
+    prod = SysArgs::getRecord(args, prod.TableId);
     ...
 ```
