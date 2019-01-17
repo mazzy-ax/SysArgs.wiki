@@ -16,16 +16,25 @@
 * checkCallerType
 * checkEnumType
 * checkRecord
-* checkTable
+* checkRecordExists
 
-[Assert methods](https://github.com/mazzy-ax/SysArgs/wiki/Assert-methods) ничего не возвращают. Бросают исключение, если в аргументах не подходящие параметры.
+[Assert methods](https://github.com/mazzy-ax/SysArgs/wiki/Assert-methods) ничего не возвращают. Бросают исключение, если в аргументах не подходящие параметры. Статические методы.
 
 * assertCallerFormName
 * assertCallerType
 * assertEnumType
 * assertFormDatasource
 * assertRecord
-* assertTable
+* assertRecordExists
+
+[Ensure methods](https://github.com/mazzy-ax/SysArgs/wiki/Ensure-methods) ничего не возвращают. Бросают исключение, если в аргументах не подходящие параметры. Методы объекта.
+
+* ensureCallerFormName
+* ensureCallerType
+* ensureEnumType
+* ensureFormDatasource
+* ensureRecord
+* ensureRecordExists
 
 ## Пример 1
 
@@ -47,15 +56,37 @@ else
 ### Стало
 ```java
 SysArgs::assertCallerType(args, classnum(FormRun)); // пропустит дальше, только если вызвали из формы. Иначе бросит исключение.
-if( SysArgs::checkRecord(args.caller().args(), tablenum(ProdTable)) )
+if( SysArgs::checkRecord(args, tablenum(ProdTable)) )
 {
     ...
 ```
 
 ### Вместо
 ```java
-callerForm = args.caller(); // нет проверки, что вызвали из формы
-if (callerForm && callerForm.args() && callerForm.args().dataset() == tablenum(ProdTable) && callerForm.args().record().RecId)
+if (args && args.caller() && args.dataset() == tablenum(ProdTable) && args.record().RecId)
 {
+    // проверили, что есть вызвавший класс. нет проверки, что вызвали именно из формы
     ...
+```
+
+## Пример 3 для ax2012
+
+### Стало
+```java
+public static void main(Args args)
+{
+    ProdTable prod = args.ensureCallerType(classnum(FormRun)).getRecord(tablenum(ProdTable));
+    ...
+```
+
+### Вместо
+```java
+public static void main(Args args)
+{
+    ProdTable prod;
+
+    if (args && args.caller() && args.dataset() == tablenum(ProdTable) && args.record().RecId)
+    {
+        prod = callerForm.args().record();
+        ...
 ```
