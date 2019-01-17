@@ -11,7 +11,7 @@ Assert методы - это статические методы, в отлич�
 | assertTable | Переданная запись должна быть из указанной таблицы. Иначе бросает исключение | 
 | assertRecordExists | Переданная запись должна существовать в базе данных `recId != 0`. Иначе бросает исключение | 
 
-### Пример использования
+### Пример использования 
 
 ```java
 public static void main(Args args)
@@ -19,6 +19,6 @@ public static void main(Args args)
     ProdTable prod;
 ;
     SysArgs::assertCallerType(args, classnum(FormRun));
-    prod = args.getRecord(tablenum(ProdTable));
+    prod = SysArgs::getRecord(args, tablenum(ProdTable));
     ...
 ```
