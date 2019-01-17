@@ -27,7 +27,7 @@
 * assertRecord
 * assertRecordExists
 
-[Ensure methods](https://github.com/mazzy-ax/SysArgs/wiki/Ensure-methods) ничего не возвращают. Бросают исключение, если в аргументах не подходящие параметры. Методы объекта.
+[Ensure methods](https://github.com/mazzy-ax/SysArgs/wiki/Ensure-methods) возвращают сам args, что позволяет записывать цепочку ensure методов при инициализации переменных. Бросают исключение, если в аргументах не подходящие параметры. Методы объекта.
 
 * ensureCallerFormName
 * ensureCallerType
