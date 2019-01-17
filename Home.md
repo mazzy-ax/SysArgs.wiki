@@ -27,7 +27,7 @@
 * assertRecord
 * assertRecordExists
 
-[Ensure methods](https://github.com/mazzy-ax/SysArgs/wiki/Ensure-methods) возвращают сам args, что позволяет записывать цепочку ensure методов при инициализации переменных. Бросают исключение, если в аргументах не подходящие параметры. Методы объекта.
+[Ensure methods](https://github.com/mazzy-ax/SysArgs/wiki/Ensure-methods) возвращают исходный args, что позволяет записывать цепочку ensure методов при инициализации переменных. Бросают исключение, если в аргументах не подходящие параметры. Методы объекта.
 
 * ensureCallerFormName
 * ensureCallerType
@@ -39,11 +39,13 @@
 ## Пример 1
 
 ### Стало
+
 ```java
 reqTrans = SysArgs::getRecord(args, reqTrans.TableId);
 ```
 
 ### Вместо
+
 ```java
 if (args.dataset() == tablenum(ReqTrans) && args.record().RecId)
     reqTrans = args.record();
@@ -54,6 +56,7 @@ else
 ## Пример 2
 
 ### Стало
+
 ```java
 SysArgs::assertCallerType(args, classnum(FormRun)); // пропустит дальше, только если вызвали из формы. Иначе бросит исключение.
 if( SysArgs::checkRecord(args, tablenum(ProdTable)) )
@@ -62,6 +65,7 @@ if( SysArgs::checkRecord(args, tablenum(ProdTable)) )
 ```
 
 ### Вместо
+
 ```java
 if (args && args.caller() && args.dataset() == tablenum(ProdTable) && args.record().RecId)
 {
@@ -72,6 +76,7 @@ if (args && args.caller() && args.dataset() == tablenum(ProdTable) && args.recor
 ## Пример 3 для ax2012
 
 ### Стало
+
 ```java
 public static void main(Args args)
 {
@@ -80,6 +85,7 @@ public static void main(Args args)
 ```
 
 ### Вместо
+
 ```java
 public static void main(Args args)
 {
