@@ -14,27 +14,37 @@
 [Check methods](https://github.com/mazzy-ax/SysArgs/wiki/Check-methods) возвращают `boolean`, не бросают исключений
 
 * checkCallerType
+* checkEnum
 * checkEnumType
+* checkFormDatasource
+* chackParm
 * checkRecord
 * checkRecordExists
+* checkRecordTableIds
 
 [Assert methods](https://github.com/mazzy-ax/SysArgs/wiki/Assert-methods) ничего не возвращают. Бросают исключение, если в аргументах не подходящие параметры. Статические методы.
 
 * assertCallerFormName
 * assertCallerType
+* assertEnum
 * assertEnumType
 * assertFormDatasource
+* assertParm
 * assertRecord
 * assertRecordExists
+* assertRecordTableIds
 
 [Ensure methods](https://github.com/mazzy-ax/SysArgs/wiki/Ensure-methods) возвращают исходный args, что позволяет записывать цепочку ensure методов при инициализации переменных. Бросают исключение, если в аргументах не подходящие параметры. Методы объекта.
 
 * ensureCallerFormName
 * ensureCallerType
+* ensureEnum
 * ensureEnumType
 * ensureFormDatasource
+* ensureParm
 * ensureRecord
 * ensureRecordExists
+* ensureRecordTableIds
 
 ## Пример 1
 
